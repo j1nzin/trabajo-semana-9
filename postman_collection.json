@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "API Clientes Semana 9 AIEP",
+    "description": "Colección de pruebas para API REST segura de clientes con CRUD completo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Inicio API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/"
+      }
+    },
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/clientes"
+      }
+    },
+    {
+      "name": "Crear cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Christian Bustos\",\n  \"email\": \"christian@example.com\",\n  \"telefono\": \"+56912345678\"\n}"
+        },
+        "url": "{{base_url}}/clientes"
+      }
+    },
+    {
+      "name": "Crear cliente duplicado - 409 Conflict",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cliente Duplicado\",\n  \"email\": \"christian@example.com\",\n  \"telefono\": \"+56911111111\"\n}"
+        },
+        "url": "{{base_url}}/clientes"
+      }
+    },
+    {
+      "name": "Obtener cliente por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/clientes/1"
+      }
+    },
+    {
+      "name": "Actualizar cliente",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Christian Bustos Actualizado\",\n  \"email\": \"christian.actualizado@example.com\",\n  \"telefono\": \"+56987654321\"\n}"
+        },
+        "url": "{{base_url}}/clientes/1"
+      }
+    },
+    {
+      "name": "Eliminar cliente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/clientes/1"
+      }
+    },
+    {
+      "name": "Buscar cliente inexistente - 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/clientes/999"
+      }
+    }
+  ]
+}

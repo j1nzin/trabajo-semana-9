@@ -1,0 +1,23 @@
+DOCUMENTO DE ENTREGA - ACTIVIDAD SUMATIVA SEMANA 9
+
+Asignatura: Taller de plataformas web
+Unidad: Introducción a los sistemas de bases de datos
+Estudiante: Christian Bustos
+
+1. Enlace al repositorio GitHub:
+PEGAR AQUÍ EL ENLACE DEL REPOSITORIO GITHUB
+
+2. Enlace al video explicativo:
+PEGAR AQUÍ EL ENLACE DEL VIDEO
+
+3. Descripción breve del proyecto:
+El proyecto consiste en una API REST segura desarrollada con Node.js, Express y SQLite. La API permite gestionar clientes mediante operaciones CRUD: crear, listar, consultar, actualizar y eliminar registros.
+
+4. Seguridad aplicada:
+Se utilizaron consultas parametrizadas para prevenir inyección SQL, validación de datos de entrada, control de correos duplicados mediante código HTTP 409 Conflict y manejo correcto de errores HTTP.
+
+5. Pruebas realizadas:
+Las pruebas fueron realizadas con Postman, verificando los endpoints GET, POST, PUT y DELETE, además de casos de error como cliente inexistente y correo electrónico duplicado.
+
+6. Problema técnico y solución:
+Durante el desarrollo se detectó que al intentar registrar un correo ya existente la base de datos generaba un error por la restricción UNIQUE. Para solucionarlo, se capturó el error y se respondió correctamente con el código HTTP 409 Conflict y un mensaje claro.
